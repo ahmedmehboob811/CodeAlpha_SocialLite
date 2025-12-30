@@ -1,10 +1,23 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// safely initialize the AI client
+const apiKey = process.env.API_KEY;
+let ai: GoogleGenAI | null = null;
+
+if (apiKey) {
+  try {
+    ai = new GoogleGenAI({ apiKey });
+  } catch (e) {
+    console.error("Failed to initialize Gemini client", e);
+  }
+} else {
+  console.warn("Gemini API Key is missing. AI features will be disabled.");
+}
 
 export const geminiService = {
   // Enhance post content to be more engaging
   enhancePost: async (content: string): Promise<string> => {
+    if (!ai) return content;
     try {
       if (!content.trim()) return "";
       
@@ -22,6 +35,7 @@ export const geminiService = {
 
   // Generate a creative bio based on username and keywords
   generateBio: async (username: string, keywords: string): Promise<string> => {
+    if (!ai) return "";
     try {
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
@@ -36,6 +50,7 @@ export const geminiService = {
 
   // Suggest a comment based on post content
   suggestComment: async (postContent: string): Promise<string[]> => {
+    if (!ai) return [];
     try {
        const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
