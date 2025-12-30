@@ -1,0 +1,5 @@
+{
+  "name": "SocialLite - Mini Social Media",
+  "description": "A functional social media platform simulation with user auth, posting, liking, commenting, and AI-powered content enhancement.",
+  "requestFramePermissions": []
+}
